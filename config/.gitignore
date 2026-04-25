@@ -1,0 +1,9 @@
+# Home Assistant sensitive/large files
+.HA_VERSION
+home-assistant_v2.db
+home-assistant_v2.db-shm
+home-assistant_v2.db-wal
+home-assistant.log
+secrets.yaml
+.storage/
+custom_components/
