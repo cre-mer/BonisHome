@@ -1,0 +1,145 @@
+{
+    "name": "BonisHome",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "features": {
+        "ghcr.io/devcontainers/features/git:1": { "version": "2.53.0" },
+        "ghcr.io/devcontainers/features/github-cli:1": { "version": "2.86.0" },
+        "ghcr.io/devcontainers/features/node:1": { "version": "24.15.0" },
+        "ghcr.io/devcontainers/features/python:1": { "version": "3.12.3" },
+        "ghcr.io/devcontainers/features/sshd:1": {}
+    },
+    "postCreateCommand": "npm install -g @google/gemini-cli",
+    "remoteEnv": {
+        "GOOGLE_API_KEY": "${localEnv:GOOGLE_API_KEY}"
+    },
+    "remoteUser": "vscode",
+    "customizations": {
+    "vscode": {
+      "settings": {
+        // Killswitch for automated tasks
+        "task.autoDetect": "off",
+        "task.problemMatchers.autoDetect": "off",
+        // Trust no one by default
+        "security.workspace.trust.enabled": false,
+        // Killswitch for telemetry
+        "telemetry.telemetryLevel": "off",
+        // Use zsh by default
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "terminal.integrated.profiles.linux": {
+          "zsh": {
+            "path": "/usr/bin/zsh"
+          }
+        },
+        "todo-tree.general.tags": [
+          "PIN",
+          "INFO",
+          "QQ",
+          "SMELL",
+          "ISSUE",
+          "ISSUED",
+          "RAISED",
+          "OKAY",
+          "FIXME",
+          "TODO",
+          "TOCHECK",
+          "DOCS"
+        ],
+        "todo-tree.highlights.defaultHighlight": {
+          "icon": "light-bulb",
+          "type": "text",
+          "foreground": "#000",
+          "background": "#e2e2e2",
+          "opacity": 70,
+          "iconColour": "#cfcfcf"
+        },
+        "todo-tree.highlights.customHighlight": {
+          "PIN": {
+            "icon": "pin",
+            "type": "text",
+            "foreground": "#fff",
+            "background": "#118ab2",
+            "opacity": 50,
+            "iconColour": "#118ab2"
+          },
+          "INFO": {
+            "icon": "light-bulb",
+            "type": "text",
+            "foreground": "#fff",
+            "background": "#118ab2",
+            "opacity": 50,
+            "iconColour": "#118ab2"
+          },
+          "QQ": {
+            "icon": "question",
+            "type": "text",
+            "foreground": "#fff",
+            "background": "#a711b2",
+            "opacity": 50,
+            "iconColour": "#a711b2"
+          },
+          "SMELL": {
+            "icon": "alert",
+            "type": "text",
+            "foreground": "#fff",
+            "background": "#bb9741",
+            "opacity": 50,
+            "iconColour": "#bb9741"
+          },
+          "ISSUE": {
+            "icon": "bug",
+            "type": "text",
+            "foreground": "#fff",
+            "background": "#D32F2F",
+            "opacity": 50,
+            "iconColour": "#D32F2F"
+          },
+          "DOCS": {
+            "icon": "book",
+            "type": "text",
+            "foreground": "#000",
+            "background": "#f1f52c",
+            "opacity": 50,
+            "iconColour": "#f1f52c"
+          },
+          "RAISED": {
+            "icon": "check",
+            "type": "text",
+            "foreground": "#fff",
+            "background": "#2ceb13",
+            "opacity": 50,
+            "iconColour": "#2ceb13"
+          },
+          "ISSUED": {
+            "icon": "repo-push",
+            "type": "text",
+            "foreground": "#fff",
+            "background": "#81294e",
+            "opacity": 50,
+            "iconColour": "#81294e"
+          },
+          "OKAY": {
+            "icon": "thumbsup",
+            "type": "text",
+            "foreground": "#fff",
+            "background": "#06d6a0",
+            "opacity": 50,
+            "iconColour": "#06d6a0"
+          },
+          "TOCHECK": {
+            "icon": "codescan",
+            "foreground": "#fff",
+            "background": "#eb7e56",
+            "opacity": 50,
+            "iconColour": "#eb7e56"
+          }
+        }
+      },
+      "extensions": [
+        "eamodio.gitlens",
+        "Gruntfuggly.todo-tree"
+      ]
+    }
+  }
+}
