@@ -27,6 +27,9 @@ Once the container is running, you can install HACS by running the following scr
 Then restart the Home Assistant container.
 
 ## Development Conventions
+### Fixed Versioning
+- **Preference**: Always use fixed versions for Dev Container features and tools (e.g., `"version": "24.15.0"` instead of `"latest"`) to ensure environment stability and reproducibility.
+
 ### VS Code Extensions
 The following extensions are recommended and configured in `.devcontainer/devcontainer.json`:
 - **Home Assistant**: For `configuration.yaml` validation and snippets.
